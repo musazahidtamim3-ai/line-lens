@@ -1,69 +1,60 @@
 import Image from "next/image";
+import Hero from "./components/home/Hero";
+import Works from "./components/home/Works";
+import WhyTrustLineLens from "./components/home/Trust";
+import FinalCTA from "./components/home/Final";
+import HelpCommunitySection from "./components/home/Help";
+import LiveNowSection from "./components/home/Live";
+import ExploreAroundYouSection from "./components/home/Explore";
+import Stats from "./components/home/Stats";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="bg-[#0a0e27] text-white relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-24 right-[-80px] h-[420px] w-[420px] rounded-full bg-blue-500/20 blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-32 -left-24 h-[460px] w-[460px] rounded-full bg-indigo-600/25 blur-[120px]" />
+
+      {/* curved route lines in the background */}
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-50"
+        viewBox="0 0 1240 760"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M -50 620 C 250 560, 400 700, 700 520 S 1100 420, 1300 480"
+          stroke="url(#g1)"
+          strokeWidth="1.4"
+          fill="none"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <path
+          d="M -50 180 C 200 260, 350 60, 640 160 S 1000 260, 1300 120"
+          stroke="url(#g2)"
+          strokeWidth="1.4"
+          fill="none"
+        />
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0" />
+            <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#4f46e5" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#4f46e5" stopOpacity="0" />
+            <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <Hero />
+      <LiveNowSection />
+      <ExploreAroundYouSection />
+      <Works />
+      <Stats/>
+      <HelpCommunitySection />
+      <WhyTrustLineLens />
+      <FinalCTA />
+      
     </div>
   );
 }
